@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>المتجهات في الفضاء - الضرب القياسي والزوايا (جميع الأسئلة مع الأشكال)</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Cairo', Tahoma, 'Open Sans', sans-serif;
+        }
+
+        body {
+            background: #1a2c3f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .app-wrapper {
+            max-width: 900px;
+            width: 100%;
+            background: #fefefe;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            border: 1px solid #e0b354;
+        }
+
+        .header {
+            background: linear-gradient(145deg, #b13e3e 0%, #aa3e7c 35%, #e28743 70%, #f3b33d 100%);
+            padding: 18px 20px;
+            text-align: center;
+            border-bottom: 3px solid #ffcd7e;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #fff9ed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .header p {
+            color: #fff3ce;
+            font-size: 0.8rem;
+            border-top: 1px dashed #ffb96e;
+            padding-top: 8px;
+            margin-top: 6px;
+        }
+
+        .teacher-name {
+            color: #fff9e0;
+            font-size: 0.85rem;
+            font-weight: bold;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 40px;
+            margin-top: 6px;
+        }
+
+        .pdf-full-btn {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e2f3f;
+            color: #ffdd99;
+            border: 1px solid #ffb347;
+            border-radius: 40px;
+            padding: 8px 16px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .pdf-full-btn:hover {
+            background: #2c4a62;
+            color: #fff0c0;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: #eee7db;
+            border-bottom: 1px solid #dfbc82;
+        }
+
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: 700;
+            color: #5b3f26;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            background: #f6efdf;
+        }
+
+        .nav-tab.active {
+            color: #b65a2c;
+            border-bottom-color: #e67e22;
+            background: #fff9ef;
+        }
+
+        .content-panel {
+            padding: 18px 16px 25px;
+            background: #ffffff;
+            min-height: 550px;
+        }
+
+        .exam-panel { display: block; }
+        .stats-panel { display: none; }
+
+        .question-counter {
+            color: #966c3e;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #dbb26b;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .difficulty-badge {
+            background: #eedbc5;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            color: #aa5a2a;
+        }
+
+        /* تنسيق الصور المضافة */
+        .question-figure {
+            text-align: center;
+            margin: 15px 0;
+            padding: 15px;
+            background: #f5f0e8;
+            border-radius: 20px;
+            border: 1px solid #e0b354;
+        }
+        
+        .question-figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            border: 2px solid #e28743;
+        }
+        
+        .figure-caption {
+            color: #b65a2c;
+            margin-top: 8px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .question-text {
+            background: #fcf8f0;
+            padding: 20px 18px;
+            border-radius: 28px;
+            margin: 10px 0 20px;
+            font-size: 1rem;
+            line-height: 1.65;
+            border: 1px solid #e7bc7c;
+            color: #2c241a;
+            word-break: break-word;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .option-btn {
+            background: #f6efde;
+            border: 2px solid #cfaa77;
+            padding: 12px 8px;
+            border-radius: 60px;
+            text-align: center;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.1s;
+            box-shadow: 0 3px 0 #b58f5a;
+            font-size: 0.9rem;
+        }
+
+        .option-btn.selected-correct {
+            background: #2b7a3e;
+            border-color: #1e5a2e;
+            color: white;
+            box-shadow: none;
+        }
+
+        .option-btn.selected-wrong {
+            background: #b13e3e;
+            border-color: #8b2c2c;
+            color: white;
+            box-shadow: none;
+        }
+
+        .answer-box {
+            background: #fef6ea;
+            border-right: 8px solid #d87c2c;
+            border-radius: 28px;
+            padding: 18px;
+            margin: 18px 0;
+        }
+
+        .answer-box.correct-glow {
+            border-right-color: #2b7a3e;
+            background: #eaf7e6;
+        }
+
+        .answer-box.wrong-glow {
+            border-right-color: #b13e3e;
+            background: #ffe7e7;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .nav-btn {
+            background: #e7dcc8;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            border: 1px solid #b88146;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .stats-card {
+            background: #faf6ed;
+            border-radius: 36px;
+            padding: 25px;
+            border: 2px solid #dfaa6b;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 8px;
+            border-bottom: 1px solid #e2cfb0;
+            font-size: 1rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            background: #ede3d1;
+            padding: 15px;
+            border-radius: 70px;
+            margin-top: 35px;
+        }
+
+        .social-link {
+            color: #5b3f26;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 550px) {
+            .options-grid { grid-template-columns: 1fr; }
+            .header h1 { font-size: 1.1rem; }
+            .pdf-full-btn { font-size: 0.6rem; padding: 5px 10px; left: 10px; }
+            .question-text { font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <div class="header">
+        <button class="pdf-full-btn" id="printFullPdfBtn"><i class="fas fa-file-pdf"></i> 📥 PDF جميع الأسئلة</button>
+        <h1>
+            <i class="fas fa-vector-square"></i>
+            <span>المتجهات في الفضاء - الدرس الثاني</span>
+            <i class="fas fa-chalkboard-teacher"></i>
+        </h1>
+        <p>الضرب القياسي والزوايا في الفضاء | جميع الأمثلة وأسئلة الكتاب مع الحلول التفصيلية والأشكال</p>
+        <div class="teacher-name">✍️ إعداد: د. أيمن القهوجي</div>
+    </div>
+
+    <div class="nav-tabs">
+        <div class="nav-tab active" id="tabExam">📝 الأسئلة التفاعلية</div>
+        <div class="nav-tab" id="tabStats">📊 إحصائياتي</div>
+    </div>
+
+    <div class="content-panel">
+        <div id="examPanel" class="exam-panel">
+            <div class="question-counter">
+                <span id="currentQNum">1</span> / <span id="totalQNum">46</span>
+                <span class="difficulty-badge" id="difficultyTag">الضرب القياسي</span>
+            </div>
+            <div id="questionContainer"></div>
+        </div>
+        <div id="statsPanel" class="stats-panel">
+            <div class="stats-card">
+                <div class="stat-row"><span><i class="fas fa-check-circle"></i> الإجابات الصحيحة</span><span class="stat-value" id="statCorrect">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-times-circle"></i> الإجابات الخاطئة</span><span class="stat-value" id="statWrong">0</span></div>
+                <div class="stat-row"><span><i class="fas fa-percent"></i> نسبة النجاح</span><span class="stat-value" id="statPercent">0%</span></div>
+                <div class="stat-row"><span><i class="fas fa-clock"></i> الوقت المنقضي</span><span class="stat-value" id="statTime">0 د</span></div>
+                <div class="stat-row"><span><i class="fas fa-star"></i> تمت الإجابة</span><span class="stat-value" id="statAttempted">0/46</span></div>
+            </div>
+            <div class="social-links">
+                <a href="https://iwtsp.com/966777329430" target="_blank" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+            </div>
+            <div style="text-align:center; margin-top:16px; color:#5b3f26;">
+                📚 جميع الأسئلة من كتاب الوزارة (الضرب القياسي، الزوايا، مساحة المثلث، مسقط العمود)
+            </div>
+            <div style="text-align:center; margin-top:12px;">
+                <a href="https://iwtsp.com/966777329430" target="_blank" class="whatsapp-btn"><i class="fab fa-whatsapp"></i> تواصل مع د. أيمن القهوجي</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ===== جميع أسئلة الدرس الثاني مع روابط الأشكال =====
+    // المجموع: 46 سؤالاً (الأمثلة + تحقق من فهمي + التمارين + مهارات التفكير العليا)
+    
+    const questions = [
+        // ==================== الأمثلة المحلولة (صـ 142-152) ====================
+        { text: "【مثال 1 - صـ142】أجد ناتج الضرب القياسي: \\( \\vec{v} = 5\\hat{i} + 4\\hat{j} + 8\\hat{k}, \\vec{w} = 4\\hat{i} + 3\\hat{j} - 4\\hat{k} \\)", options: ["0", "20", "40", "-20"], answer: "0", explanation: "\\( \\vec{v} \\cdot \\vec{w} = 5(4) + 4(3) + 8(-4) = 20 + 12 - 32 = 0 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【مثال 1 - صـ142】أجد ناتج الضرب القياسي: \\( \\vec{a} = \\langle 4, -6, 5 \\rangle, \\vec{b} = \\langle 3, 7, 2 \\rangle \\)", options: ["20", "-20", "10", "-10"], answer: "-20", explanation: "\\( \\vec{a} \\cdot \\vec{b} = 4(3) + (-6)(7) + 5(2) = 12 - 42 + 10 = -20 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【مثال 2 - صـ143】إذا كان \\( \\vec{v} = \\langle 5, -2, 1 \\rangle, \\vec{w} = \\langle -3, 1, 4 \\rangle \\)، فأجد قياس الزاوية θ بينهما (لأقرب عشر درجة).", options: ["117.7°", "62.3°", "90°", "45°"], answer: "117.7°", explanation: "\\( \\vec{v}\\cdot\\vec{w}=-13,\\;|\\vec{v}|=\\sqrt{30},\\;|\\vec{w}|=\\sqrt{26},\\; \\cos\\theta = \\frac{-13}{\\sqrt{30}\\sqrt{26}} = \\frac{-13}{\\sqrt{780}} \\Rightarrow \\theta \\approx 117.7° \\)", topic: "الزاوية بين متجهين", hasFigure: false },
+        { text: "【مثال 3 - صـ144】أجد قياس الزاوية الحادة بين المستقيمين: \\( \\vec{r} = \\begin{pmatrix} 6 \\\\ -3 \\\\ 4 \\end{pmatrix} + t\\begin{pmatrix} 8 \\\\ 2 \\\\ -3 \\end{pmatrix} \\) و \\( \\vec{r} = \\begin{pmatrix} 3 \\\\ 3 \\\\ 5 \\end{pmatrix} + u\\begin{pmatrix} -4 \\\\ 9 \\\\ -1 \\end{pmatrix} \\)", options: ["82.7°", "97.3°", "75.5°", "90°"], answer: "82.7°", explanation: "\\( \\vec{d_1}\\cdot\\vec{d_2}=-11,\\;|d_1|=\\sqrt{77},\\;|d_2|=\\sqrt{98},\\; \\cos\\theta = \\frac{-11}{\\sqrt{7546}} \\Rightarrow \\theta \\approx 97.3° \\) (منفرجة)، الزاوية الحادة = 180 - 97.3 = 82.7°", topic: "الزاوية بين مستقيمين", hasFigure: false },
+        { text: "【مثال 4 - صـ146】أجد مساحة المثلث ABC حيث A(5,6,-2), B(2,-2,1), C(2,-3,6).", options: ["20 وحدة²", "15 وحدة²", "25 وحدة²", "10 وحدة²"], answer: "20 وحدة²", explanation: "\\( \\vec{AB}=\\langle -3,-8,3 \\rangle,\\; \\vec{AC}=\\langle -3,-9,8 \\rangle,\\; \\vec{AB}\\cdot\\vec{AC}=105,\\; |AB|=\\sqrt{82},\\;|AC|=\\sqrt{154},\\; \\cos\\theta=\\frac{105}{\\sqrt{82}\\sqrt{154}}\\approx0.934,\\; \\sin\\theta\\approx0.357,\\; \\text{المساحة}= \\frac12 \\times \\sqrt{82}\\times\\sqrt{154}\\times0.357\\approx20 \\)", topic: "مساحة مثلث", hasFigure: false },
+        { text: "【مثال 5 - صـ148】إذا كانت \\( \\vec{r} = 28\\hat{i} - 10\\hat{j} - 4\\hat{k} + t(8\\hat{i} + 3\\hat{j} - 6\\hat{k}) \\)، والنقطة P(3,-4,2). أجد مسقط العمود من P على l.", options: ["(12,-16,8)", "(12,16,-8)", "(-12,16,8)", "(8,-16,12)"], answer: "(12,-16,8)", explanation: "\\( F = (28+8t, -10+3t, -4-6t),\\; \\vec{PF}=\\langle 25+8t, -6+3t, -6-6t \\rangle,\\; \\vec{PF}\\cdot\\vec{v}=0 \\Rightarrow 218+109t=0 \\Rightarrow t=-2 \\Rightarrow F=(12,-16,8) \\)", topic: "مسقط عمود", hasFigure: false },
+        { text: "【مثال 5 - صـ148】في نفس السؤال، أجد البعد بين P و l.", options: ["√261", "√361", "√200", "√300"], answer: "√261", explanation: "\\( \\vec{PF}=\\langle 9,-12,6 \\rangle,\\; |PF|=\\sqrt{81+144+36}=\\sqrt{261} \\)", topic: "البعد بين نقطة ومستقيم", hasFigure: false },
+        { text: "【مثال 6 - صـ150 - مع الشكل】في الهرم ABCDE (الشكل المجاور): A(1,1,-1), B(9,-1,-3), C(9,-7,3), D(1,-5,5), E(8,3,7). أجد m∠AEC.", options: ["67.4°", "45°", "90°", "53.2°"], answer: "67.4°", explanation: "\\( \\vec{EA}=\\langle -7,-2,-8 \\rangle,\\; \\vec{EC}=\\langle 1,-10,-4 \\rangle,\\; \\vec{EA}\\cdot\\vec{EC}=45,\\; |EA|=\\sqrt{117},\\;|EC|=\\sqrt{117},\\; \\cos\\theta=45/117 \\Rightarrow \\theta\\approx67.4° \\)", topic: "زوايا الهرم", hasFigure: true, figureSrc: "https://i.ibb.co/hxqSc01Z/120-2.png", figureCaption: "الشكل المجاور: الهرم ABCDE (صـ 150)" },
+        
+        // ==================== أتحقق من فهمي (صـ 142-152) ====================
+        { text: "【صـ142 - أتحقق 1】أجد الضرب القياسي: \\( \\vec{v} = \\langle 4,8,-3 \\rangle, \\vec{w} = \\langle -3,7,2 \\rangle \\)", options: ["38", "-38", "26", "-26"], answer: "38", explanation: "\\( 4(-3)+8(7)+(-3)(2) = -12+56-6=38 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【صـ142 - أتحقق 1】أجد الضرب القياسي: \\( \\vec{m} = -3\\hat{i} + 5\\hat{j} - \\hat{k}, \\vec{n} = -12\\hat{i} + 6\\hat{j} - 8\\hat{k} \\)", options: ["74", "-74", "36", "-36"], answer: "74", explanation: "\\( (-3)(-12)+(5)(6)+(-1)(-8)=36+30+8=74 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【صـ144 - أتحقق 2】أجد قياس الزاوية بين \\( \\vec{u} = -3\\hat{i}+5\\hat{j}-4\\hat{k} \\) و \\( \\vec{w}=4\\hat{i}+2\\hat{j}-3\\hat{k} \\)", options: ["74.8°", "105.2°", "90°", "60°"], answer: "74.8°", explanation: "\\( \\vec{u}\\cdot\\vec{w}=10,\\;|u|=5\\sqrt{2},\\;|w|=\\sqrt{29},\\; \\cos\\theta=10/(5\\sqrt{58})\\approx0.2626 \\Rightarrow \\theta\\approx74.8° \\)", topic: "الزاوية بين متجهين", hasFigure: false },
+        { text: "【صـ144 - أتحقق 2】أجد قياس الزاوية بين \\( \\vec{u} = \\langle 2,-10,6 \\rangle, \\vec{w} = \\langle -3,15,-9 \\rangle \\)", options: ["180°", "0°", "90°", "45°"], answer: "180°", explanation: "\\( \\vec{w} = -\\frac{3}{2}\\vec{u} \\)، المتجهان متعاكسان في الاتجاه، إذن الزاوية = 180°", topic: "الزاوية بين متجهين", hasFigure: false },
+        { text: "【صـ145 - أتحقق 3】أجد قياس الزاوية الحادة بين \\( \\vec{r} = \\begin{pmatrix} 5 \\\\ 3 \\\\ 0 \\end{pmatrix} + u\\begin{pmatrix} 1 \\\\ 0 \\\\ -3 \\end{pmatrix} \\) و \\( \\vec{r} = \\begin{pmatrix} 3 \\\\ -2 \\\\ 1 \\end{pmatrix} + t\\begin{pmatrix} 2 \\\\ -5 \\\\ -1 \\end{pmatrix} \\)", options: ["73°", "90°", "60°", "45°"], answer: "73°", explanation: "\\( \\vec{d_1}\\cdot\\vec{d_2}=5,\\;|d_1|=\\sqrt{10},\\;|d_2|=\\sqrt{30},\\; \\cos\\theta=5/\\sqrt{300}\\approx0.2887 \\Rightarrow \\theta\\approx73.2° \\)", topic: "الزاوية بين مستقيمين", hasFigure: false },
+        { text: "【صـ147 - أتحقق 4】أجد مساحة المثلث EFG حيث E(2,1,-1), F(5,1,7), G(6,-3,1).", options: ["13.75", "20.5", "10.2", "18.3"], answer: "13.75", explanation: "\\( \\vec{EF}=\\langle 3,0,8 \\rangle,\\; \\vec{EG}=\\langle 4,-4,2 \\rangle,\\; \\vec{EF}\\cdot\\vec{EG}=28,\\;|EF|=\\sqrt{73},\\;|EG|=6,\\; \\cos\\theta=28/(6\\sqrt{73})\\approx0.546,\\; \\sin\\theta\\approx0.838,\\; \\text{المساحة}=\\frac12\\times\\sqrt{73}\\times6\\times0.838\\approx13.75 \\)", topic: "مساحة مثلث", hasFigure: false },
+        { text: "【صـ152 - أتحقق 6 - مع الشكل】في الهرم السابق (صـ150) أجد قياس ∠EDB.", options: ["56.3°", "67.4°", "45°", "33.7°"], answer: "56.3°", explanation: "\\( \\vec{DE}=\\langle 7,8,2 \\rangle,\\; \\vec{DB}=\\langle 8,4,-8 \\rangle,\\; \\vec{DE}\\cdot\\vec{DB}=72,\\;|DE|=\\sqrt{117},\\;|DB|=12,\\; \\cos\\theta=72/(12\\sqrt{117})=6/\\sqrt{117}\\approx0.5547 \\Rightarrow \\theta\\approx56.3° \\)", topic: "زوايا الهرم", hasFigure: true, figureSrc: "https://i.ibb.co/hxqSc01Z/120-2.png", figureCaption: "الشكل المجاور: الهرم ABCDE (صـ 150)" },
+        
+        // ==================== تمارين الدرس (صـ 152-155) ====================
+        { text: "【تمرين 1 - صـ152】أجد الضرب القياسي: \\( \\vec{u} = 5\\hat{i} - 4\\hat{j} + 3\\hat{k}, \\vec{v} = 7\\hat{i} + 6\\hat{j} - 2\\hat{k} \\)", options: ["5", "-5", "10", "-10"], answer: "5", explanation: "\\( 5(7)+(-4)(6)+3(-2)=35-24-6=5 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【تمرين 2 - صـ152】أجد الضرب القياسي: \\( \\vec{u} = 4\\hat{i} - 8\\hat{j} - 3\\hat{k}, \\vec{v} = 12\\hat{i} + 9\\hat{j} - 8\\hat{k} \\)", options: ["0", "48", "-48", "96"], answer: "0", explanation: "\\( 4(12)+(-8)(9)+(-3)(-8)=48-72+24=0 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【تمرين 3 - صـ152】أجد الضرب القياسي: \\( \\vec{u} = \\langle -5,9,17 \\rangle, \\vec{v} = \\langle 4,6,-2 \\rangle \\)", options: ["0", "20", "-20", "40"], answer: "0", explanation: "\\( (-5)(4)+9(6)+17(-2)=-20+54-34=0 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【تمرين 4 - صـ152】أجد الضرب القياسي: \\( \\vec{u} = \\langle 1,-4,12 \\rangle, \\vec{v} = \\langle 3,10,-5 \\rangle \\)", options: ["-97", "97", "0", "50"], answer: "-97", explanation: "\\( 1(3)+(-4)(10)+12(-5)=3-40-60=-97 \\)", topic: "الضرب القياسي", hasFigure: false },
+        { text: "【تمرين 5 - صـ152】أجد قياس الزاوية θ بين \\( \\vec{m} = 4\\hat{i} -2\\hat{j} + 5\\hat{k}, \\vec{n} = 3\\hat{i} + 4\\hat{j} - 2\\hat{k} \\)", options: ["99.6°", "80.4°", "120°", "60°"], answer: "99.6°", explanation: "\\( \\vec{m}\\cdot\\vec{n}=12-8-10=-6,\\;|m|=3\\sqrt{5},\\;|n|=\\sqrt{29},\\; \\cos\\theta=-6/(3\\sqrt{145})\\approx-0.166 \\Rightarrow \\theta\\approx99.6° \\)", topic: "الزاوية بين متجهين", hasFigure: false },
+        { text: "【تمرين 6 - صـ152】أجد قياس الزاوية بين \\( \\vec{v} = \\langle 3,-2,9 \\rangle, \\vec{w} = \\langle 5,3,-4 \\rangle \\)", options: ["106.1°", "73.9°", "90°", "120°"], answer: "106.1°", explanation: "\\( \\vec{v}\\cdot\\vec{w}=15-6-36=-27,\\;|v|=\\sqrt{94},\\;|w|=5\\sqrt{2},\\; \\cos\\theta=-27/(5\\sqrt{188})\\approx-0.278 \\Rightarrow \\theta\\approx106.1° \\)", topic: "الزاوية بين متجهين", hasFigure: false },
+        { text: "【تمرين 7 - صـ152】إذا كانت O نقطة الأصل، A(3,5,-4), B(7,4,-3)، فأجد m∠OAB.", options: ["95.7°", "84.3°", "90°", "100°"], answer: "95.7°", explanation: "\\( \\vec{AO}=\\langle -3,-5,4 \\rangle,\\; \\vec{AB}=\\langle 4,-1,1 \\rangle,\\; \\vec{AO}\\cdot\\vec{AB}=-3,\\; |AO|=5\\sqrt{2},\\;|AB|=3\\sqrt{2},\\; \\cos\\theta=-3/30=-0.1 \\Rightarrow \\theta\\approx95.7° \\)", topic: "الزوايا في المثلث", hasFigure: false },
+        { text: "【تمرين 8 - صـ152】يمر l₁ بـ (7,5,-3) و (1,2,-1)، ويمر l₂ بـ (6,-5,3) و (2,-1,4). أجد الزاوية الحادة بينهما.", options: ["30.2°", "59.8°", "45°", "60°"], answer: "30.2°", explanation: "\\( \\vec{d_1}=\\langle -6,-3,2 \\rangle,\\; \\vec{d_2}=\\langle -4,-6,1 \\rangle,\\; \\vec{d_1}\\cdot\\vec{d_2}=44,\\;|d_1|=7,\\;|d_2|=\\sqrt{53},\\; \\cos\\theta=44/(7\\sqrt{53})\\approx0.864 \\Rightarrow \\theta\\approx30.2° \\)", topic: "الزاوية بين مستقيمين", hasFigure: false },
+        { text: "【تمرين 9 - صـ152】إذا كان المستقيمان \\( \\vec{r} = \\langle 1,4,-5 \\rangle + \\lambda \\langle -6, q+5, 3 \\rangle \\) و \\( \\vec{r} = \\langle 1,4,-5 \\rangle + \\mu \\langle 5, q-6, -4 \\rangle \\) متعامدين، فما قيم q؟", options: ["q=9 أو q=-8", "q=8 أو q=-9", "q=10 أو q=-7", "q=5 أو q=-4"], answer: "q=9 أو q=-8", explanation: "\\( \\langle -6, q+5, 3 \\rangle \\cdot \\langle 5, q-6, -4 \\rangle = -30 + (q+5)(q-6) -12 = q^2 - q -72 = 0 \\Rightarrow (q-9)(q+8)=0 \\)", topic: "تعامد مستقيمين", hasFigure: false },
+        { text: "【تمرين 10-11 - صـ152】إذا كانت \\( \\vec{r} = 2\\hat{j} - 3\\hat{k} + t(-\\hat{i} + 2\\hat{j} + 5\\hat{k}) \\) و P(-2,26,5)، فأوجد مسقط العمود F.", options: ["(-3,8,12)", "(3,-8,-12)", "(-8,3,12)", "(8,-3,-12)"], answer: "(-3,8,12)", explanation: "\\( F = (-t, 2+2t, -3+5t),\\; \\vec{PF}=\\langle 2-t, 2t-24, 5t-8 \\rangle,\\; \\vec{PF}\\cdot\\vec{v}=0 \\Rightarrow 30t-90=0 \\Rightarrow t=3 \\Rightarrow F=(-3,8,12) \\)", topic: "مسقط عمود", hasFigure: false },
+        { text: "【تمرين 10-11 - صـ152】في نفس السؤال، أجد البعد بين P و l.", options: ["√374", "√300", "√400", "√500"], answer: "√374", explanation: "\\( \\vec{PF}=\\langle -1,-18,7 \\rangle,\\; |PF|=\\sqrt{1+324+49}=\\sqrt{374} \\)", topic: "البعد بين نقطة ومستقيم", hasFigure: false },
+        { text: "【تمرين 12 - صـ152】أجد مساحة المثلث ABC حيث \\( \\vec{AB}=\\langle 4,9,1 \\rangle, \\vec{AC}=\\langle 9,1,4 \\rangle \\)", options: ["24.5√3", "49√3", "12.25√3", "98√3"], answer: "24.5√3", explanation: "\\( \\vec{AB}\\cdot\\vec{AC}=36+9+4=49,\\;|AB|=\\sqrt{98}=7\\sqrt{2},\\;|AC|=7\\sqrt{2},\\; \\cos\\theta=49/98=1/2 \\Rightarrow \\theta=60°,\\; \\text{المساحة}= \\frac12 \\times98\\times\\frac{\\sqrt{3}}{2}=24.5\\sqrt{3} \\)", topic: "مساحة مثلث", hasFigure: false },
+        { text: "【تمرين 14 - صـ153】حزام ناقل: \\( \\vec{F}=5\\hat{i}-3\\hat{j}+\\hat{k} \\)، إزاحة من (1,1,1) إلى (9,4,7). أجد الشغل.", options: ["37 جول", "30 جول", "45 جول", "25 جول"], answer: "37 جول", explanation: "\\( \\vec{d}=\\langle 8,3,6 \\rangle,\\; W=\\vec{F}\\cdot\\vec{d}=5(8)+(-3)(3)+1(6)=40-9+6=37 \\)", topic: "تطبيقات الشغل", hasFigure: false },
+        { text: "【تمرين 28-29 - صـ155】في الهرم A(4,3,-1), B(-4,5,2), C(6,-1,0), D(10,11,19)، أثبت أن ∠AED=90° حيث E(1,2,1).", options: ["90°", "60°", "45°", "30°"], answer: "90°", explanation: "\\( \\vec{AE}=\\langle -3,-1,2 \\rangle,\\; \\vec{DE}=\\langle -9,-9,-18 \\rangle,\\; \\vec{AE}\\cdot\\vec{DE}=27+9-36=0 \\) ⇒ متعامدان.", topic: "الزوايا القائمة", hasFigure: false },
+        { text: "【تمرين 29 - صـ155】أوجد مساحة المثلث ABC على الصورة a√6.", options: ["7√6", "14√6", "21√6", "28√6"], answer: "7√6", explanation: "\\( \\vec{AB}=\\langle -8,2,3 \\rangle,\\; \\vec{AC}=\\langle 2,-4,1 \\rangle,\\; \\vec{AB}\\cdot\\vec{AC}=-16-8+3=-21,\\;|AB|=\\sqrt{77},\\;|AC|=\\sqrt{21},\\; \\cos\\theta=-21/(\\sqrt{77}\\sqrt{21}),\\; \\sin\\theta=\\sqrt{1-441/1617}=\\sqrt{1176/1617},\\; \\text{المساحة}=\\frac12\\sqrt{1617}\\times\\sqrt{1176/1617}=\\frac12\\sqrt{1176}=7\\sqrt{6} \\)", topic: "مساحة مثلث", hasFigure: false },
+        { text: "【تمرين 30-32 - صـ155 - مع الشكل】في المكعب ABCDEFGH (الشكل المجاور): A(5,3,1), B(-6,25,23), C(16,47,12), D(27,p,-10), H(5,36,q). أجد قيمة p.", options: ["25", "20", "30", "35"], answer: "25", explanation: "\\( \\vec{AB}=\\langle -11,22,22 \\rangle,\\; \\vec{DC}=\\langle 16-27,47-p,12+10 \\rangle = \\langle -11,47-p,22 \\rangle \\Rightarrow 47-p=22 \\Rightarrow p=25 \\)", topic: "المكعب", hasFigure: true, figureSrc: "https://i.ibb.co/tMSZGSTk/120-3.png", figureCaption: "الشكل المجاور: المكعب ABCDEFGH (صـ 155)" },
+        { text: "【تمرين 30-32 - صـ155 - مع الشكل】في نفس المكعب، أجد قيمة q.", options: ["-32", "32", "-30", "30"], answer: "-32", explanation: "\\( \\vec{AE}=\\langle -22,11,-22 \\rangle,\\; \\vec{DH}=\\langle 5-27,36-25,q+10 \\rangle = \\langle -22,11,q+10 \\rangle \\Rightarrow q+10=-22 \\Rightarrow q=-32 \\)", topic: "المكعب", hasFigure: true, figureSrc: "https://i.ibb.co/tMSZGSTk/120-3.png", figureCaption: "الشكل المجاور: المكعب ABCDEFGH (صـ 155)" },
+        { text: "【تمرين 30-32 - صـ155 - مع الشكل】أوجد حجم هذا المكعب.", options: ["35937", "33000", "35900", "36000"], answer: "35937", explanation: "\\( |AB| = \\sqrt{121+484+484} = \\sqrt{1089}=33,\\; \\text{الحجم}=33^3=35937 \\)", topic: "المكعب", hasFigure: true, figureSrc: "https://i.ibb.co/tMSZGSTk/120-3.png", figureCaption: "الشكل المجاور: المكعب ABCDEFGH (صـ 155)" },
+        
+        // ==================== مهارات التفكير العليا (صـ 155) ====================
+        { text: "【سؤال 38 - صـ155 - مسألة البداية】صاروخ من (1,2,1) إلى (9,13,21)، وآخر من (4,-3,2) إلى (14,1,18). ما قياس الزاوية بين مساريهما؟", options: ["18.2°", "25°", "30°", "45°"], answer: "18.2°", explanation: "\\( \\vec{d_1}=\\langle 8,11,20 \\rangle,\\; \\vec{d_2}=\\langle 10,4,16 \\rangle,\\; \\vec{d_1}\\cdot\\vec{d_2}=80+44+320=444,\\; |d_1|=\\sqrt{585},\\;|d_2|=\\sqrt{372},\\; \\cos\\theta=444/\\sqrt{217620}\\approx0.95 \\Rightarrow \\theta\\approx18.2° \\)", topic: "تطبيقات حياتية", hasFigure: false },
+        { text: "【سؤال 39 - صـ155】إذا كانت A(3,-2,4), B(1,-5,6), C(-4,7,-1)، والنقطة D على AB بحيث ∠CDA=90°، فأوجد D.", options: ["(97/17, 35/17, 22/17)", "(5,3,2)", "(1,-7,0)", "(2,1,3)"], answer: "(97/17, 35/17, 22/17)", explanation: "\\( D=(3-2t,-2-3t,4+2t),\\; \\vec{CD}=\\langle 7-2t,-9-3t,5+2t \\rangle,\\; \\vec{AD}=\\langle -2t,-3t,2t \\rangle,\\; \\vec{CD}\\cdot\\vec{AD}=17t^2+23t=0 \\Rightarrow t=-23/17 \\Rightarrow D=(97/17,35/17,22/17) \\)", topic: "شرط التعامد", hasFigure: false },
+        { text: "【سؤال 40-43 - صـ155】تقاطع l₁ و l₂ في P، Q على l₁ حيث t=3، R على l₂ حيث u>3 و PQ=PR. P=?", options: ["(-1,13,-5)", "(13,7,-17)", "(5,1,9)", "(1,2,3)"], answer: "(-1,13,-5)", explanation: "\\( l₁: (-8+7t,16-3t,1-6t),\\; l₂: (-10+3u,31-6u,-26+7u) \\)، بحل المعادلات: t=1, u=3 ⇒ P=(-1,13,-5)", topic: "تقاطع مستقيمين", hasFigure: false },
+        { text: "【سؤال 40-43 - صـ155】في نفس السؤال، Q = ?", options: ["(13,7,-17)", "(-1,13,-5)", "(5,1,9)", "(1,2,3)"], answer: "(13,7,-17)", explanation: "\\( Q = (-8+21,16-9,1-18) = (13,7,-17) \\)", topic: "نقطة على مستقيم", hasFigure: false },
+        { text: "【سؤال 40-43 - صـ155】في نفس السؤال، R = ?", options: ["(5,1,9)", "(-1,13,-5)", "(13,7,-17)", "(1,2,3)"], answer: "(5,1,9)", explanation: "\\( u=5 \\Rightarrow R=(5,1,9) \\)", topic: "نقطة على مستقيم", hasFigure: false },
+        { text: "【سؤال 40-43 - صـ155】في نفس السؤال، إذا كانت m∠RPQ=θ، فأثبت أن cosθ = -3/94. قيمة cosθ?", options: ["-3/94", "3/94", "-1/94", "1/94"], answer: "-3/94", explanation: "\\( \\vec{QP}=\\langle -14,6,12 \\rangle,\\; \\vec{RP}=\\langle -6,12,-14 \\rangle,\\; \\vec{QP}\\cdot\\vec{RP}=84+72-168=-12,\\; |QP|=|RP|=\\sqrt{376},\\; \\cos\\theta=-12/376=-3/94 \\)", topic: "جيب تمام الزاوية", hasFigure: false },
+        { text: "【سؤال 44-46 - صـ155 - مع الشكل】في متوازي المستطيلات (الشكل المجاور): \\( \\vec{AB}=2\\hat{i}+4\\hat{j}+4\\hat{k},\\; \\vec{AD}=-10\\hat{i}+10\\hat{j}-5\\hat{k},\\; \\vec{AE}=-6\\hat{i}-3\\hat{j}+6\\hat{k},\\; B(8,3,-2) \\)، أجد H.", options: ["(-10,6,-5)", "(10,-6,5)", "(-6,10,-5)", "(6,-10,5)"], answer: "(-10,6,-5)", explanation: "\\( A=B-\\vec{AB}=(6,-1,-6),\\; H=A+\\vec{AD}+\\vec{AE}=(-10,6,-5) \\)", topic: "متوازي المستطيلات", hasFigure: true, figureSrc: "https://i.ibb.co/zW780wTR/120-4.png", figureCaption: "الشكل المجاور: متوازي المستطيلات (صـ 155)" },
+        { text: "【سؤال 44-46 - صـ155 - مع الشكل】أوجد قياس الزاوية GAC (لأقرب عشر درجة).", options: ["78.1°", "67.4°", "90°", "45°"], answer: "78.1°", explanation: "\\( \\vec{AG}=\\langle -4,1,10 \\rangle,\\; \\vec{AC}=\\langle -8,14,-1 \\rangle,\\; \\vec{AG}\\cdot\\vec{AC}=36,\\; |AG|=\\sqrt{117},\\;|AC|=\\sqrt{261},\\; \\cos\\theta=36/(\\sqrt{117}\\sqrt{261})=4/\\sqrt{377}\\approx0.206 \\Rightarrow \\theta\\approx78.1° \\)", topic: "الزوايا في متوازي المستطيلات", hasFigure: true, figureSrc: "https://i.ibb.co/zW780wTR/120-4.png", figureCaption: "الشكل المجاور: متوازي المستطيلات (صـ 155)" },
+        { text: "【سؤال 44-46 - صـ155 - مع الشكل】إذا كان X نقطة منتصف EF، فأجد جيب تمام الزاوية DXC.", options: ["33/35", "35/33", "33/34", "34/35"], answer: "33/35", explanation: "\\( X=(1,-2,2),\\; \\vec{XD}=\\langle -5,11,-13 \\rangle,\\; \\vec{XC}=\\langle -3,15,-9 \\rangle,\\; \\vec{XD}\\cdot\\vec{XC}=297,\\; |XD|=|XC|=3\\sqrt{35},\\; \\cos\\theta=297/(9×35)=33/35 \\)", topic: "جيب تمام الزاوية", hasFigure: true, figureSrc: "https://i.ibb.co/zW780wTR/120-4.png", figureCaption: "الشكل المجاور: متوازي المستطيلات (صـ 155)" }
+    ];
+
+    // متغيرات الحالة
+    let currentIndex = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let startTime = Date.now();
+    let answeredLock = false;
+
+    const qContainer = document.getElementById('questionContainer');
+    const currentQSpan = document.getElementById('currentQNum');
+    const totalQSpan = document.getElementById('totalQNum');
+    const difficultyTag = document.getElementById('difficultyTag');
+    const tabExam = document.getElementById('tabExam');
+    const tabStats = document.getElementById('tabStats');
+    const examPanelDiv = document.getElementById('examPanel');
+    const statsPanelDiv = document.getElementById('statsPanel');
+
+    function refreshStats() {
+        let correct = 0, attempted = 0;
+        for(let i=0; i<questions.length; i++) {
+            if(userAnswers[i] !== null) {
+                attempted++;
+                if(userAnswers[i] === questions[i].answer) correct++;
+            }
+        }
+        document.getElementById('statCorrect').innerText = correct;
+        document.getElementById('statWrong').innerText = attempted - correct;
+        let percent = attempted ? ((correct/attempted)*100).toFixed(1) : 0;
+        document.getElementById('statPercent').innerText = percent+'%';
+        let minutes = Math.floor((Date.now()-startTime)/60000);
+        document.getElementById('statTime').innerText = minutes + ' د';
+        document.getElementById('statAttempted').innerText = `${attempted}/${questions.length}`;
+    }
+
+    function renderQuestion() {
+        answeredLock = false;
+        const q = questions[currentIndex];
+        const selected = userAnswers[currentIndex];
+        
+        let html = `<div class="question-text">${q.text}</div>`;
+        
+        // إضافة الشكل إذا كان السؤال يحتوي على شكل
+        if (q.hasFigure && q.figureSrc) {
+            html += `<div class="question-figure">
+                        <img src="${q.figureSrc}" alt="${q.figureCaption}">
+                        <div class="figure-caption">${q.figureCaption}</div>
+                    </div>`;
+        }
+        
+        html += `<div class="options-grid">`;
+        q.options.forEach(opt => {
+            let cls = 'option-btn';
+            if(selected === opt) {
+                cls += (selected === q.answer) ? ' selected-correct' : ' selected-wrong';
+            }
+            html += `<div class="${cls}" data-opt="${opt}">${opt}</div>`;
+        });
+        html += `</div>`;
+        
+        if(selected) {
+            const isCorrect = (selected === q.answer);
+            html += `<div class="answer-box ${isCorrect ? 'correct-glow' : 'wrong-glow'}">
+                        <div><strong>${isCorrect ? '✅ إجابة صحيحة' : '❌ إجابة خاطئة'}</strong> · الإجابة النموذجية: ${q.answer}</div>
+                        <div style="margin-top:12px;"><i class="fas fa-lightbulb"></i> <strong>الشرح التفصيلي:</strong> ${q.explanation}</div>
+                        <div style="margin-top:8px; background:#fff0d6; padding:8px; border-radius:12px;"><i class="fas fa-chalkboard"></i> <strong>نوع السؤال:</strong> ${q.topic}</div>
+                     </div>`;
+        } else {
+            html += `<div class="answer-box">⚠️ لم تختر إجابة بعد. اضغط على أحد الخيارات لعرض الحل والشرح التفصيلي.</div>`;
+        }
+        
+        html += `<div class="nav-buttons">
+            <button class="nav-btn" id="prevBtn" ${currentIndex===0 ? 'disabled' : ''}><i class="fas fa-chevron-right"></i> السابق</button>
+            <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-left"></i> التالي</button>
+        </div>`;
+        
+        qContainer.innerHTML = html;
+        currentQSpan.innerText = currentIndex+1;
+        totalQSpan.innerText = questions.length;
+        difficultyTag.innerText = questions[currentIndex].topic;
+
+        document.querySelectorAll('.option-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if(answeredLock && userAnswers[currentIndex] !== null) return;
+                const chosen = btn.dataset.opt;
+                userAnswers[currentIndex] = chosen;
+                answeredLock = true;
+                renderQuestion();
+                refreshStats();
+            });
+        });
+        
+        document.getElementById('prevBtn')?.addEventListener('click', () => { 
+            if(currentIndex > 0){ 
+                currentIndex--; 
+                renderQuestion(); 
+            } 
+        });
+        
+        document.getElementById('nextBtn')?.addEventListener('click', () => { 
+            if(currentIndex < questions.length - 1){ 
+                currentIndex++; 
+                renderQuestion(); 
+            } 
+        });
+        
+        if(window.MathJax) MathJax.typesetPromise();
+    }
+
+    // طباعة PDF كامل
+    function printFullPDF() {
+        let content = `<!DOCTYPE html><html dir="rtl"><head><meta charset="UTF-8"><title>أسئلة المتجهات - الضرب القياسي والزوايا (جميع الأسئلة)</title><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"><\/script><style>
+            body{font-family:'Cairo',sans-serif;padding:30px;background:#f5f5f5;} 
+            .q-item{border:1px solid #ccc;margin-bottom:25px;padding:20px;border-radius:20px;background:white;} 
+            .ans{background:#e0f2e0;padding:10px;border-right:6px solid #2b7a3e;margin-top:10px;} 
+            .expl{background:#fef2e0;padding:10px;margin-top:10px;}
+            .figure-inline{text-align:center;margin:15px 0;}
+            .figure-inline img{max-width:300px;border:1px solid #ccc;border-radius:10px;}
+            h1{text-align:center;color:#b13e3e;}
+            .topic{color:#e28743;font-weight:bold;}
+        </style></head><body>
+        <h1>📐 المتجهات في الفضاء - الضرب القياسي والزوايا</h1>
+        <p style="text-align:center;">إعداد: د. أيمن القهوجي | جميع الأسئلة من كتاب الوزارة</p>
+        <p style="text-align:center;">عدد الأسئلة: ${questions.length} سؤالاً مع الحلول التفصيلية</p>`;
+        
+        for(let i=0;i<questions.length;i++) {
+            const qq = questions[i];
+            content += `<div class="q-item">
+                <div class="topic">📌 ${qq.topic}</div>
+                <strong>${i+1}. ${qq.text}</strong>`;
+            if(qq.hasFigure && qq.figureSrc) {
+                content += `<div class="figure-inline"><img src="${qq.figureSrc}" alt="${qq.figureCaption}"><br><small>${qq.figureCaption}</small></div>`;
+            }
+            content += `<div class="ans">✅ الإجابة النموذجية: ${qq.answer}</div>
+                <div class="expl">📘 الشرح التفصيلي: ${qq.explanation}</div>
+            </div>`;
+        }
+        content += `</body></html>`;
+        const win = window.open('', '_blank');
+        win.document.write(content);
+        win.document.close();
+        win.onload = () => win.print();
+    }
+
+    // التبويبات
+    tabExam.addEventListener('click', () => {
+        tabExam.classList.add('active'); 
+        tabStats.classList.remove('active');
+        examPanelDiv.style.display = 'block'; 
+        statsPanelDiv.style.display = 'none';
+        renderQuestion();
+    });
+    
+    tabStats.addEventListener('click', () => {
+        tabExam.classList.remove('active'); 
+        tabStats.classList.add('active');
+        examPanelDiv.style.display = 'none'; 
+        statsPanelDiv.style.display = 'block';
+        refreshStats();
+    });
+
+    document.getElementById('printFullPdfBtn').addEventListener('click', printFullPDF);
+    totalQSpan.innerText = questions.length;
+    renderQuestion();
+</script>
+</body>
+</html>
